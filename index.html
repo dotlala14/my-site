@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>eChallan</title>
+
+    <!-- IMPORTANT FOR MOBILE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="top-header">
+    <div class="logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg">
+    </div>
+    <div class="title">
+        <h1>eChallan - Digital Traffic/Transport Enforcement Solution</h1>
+        <p class="govt-text">An Initiative of MoRTH, Government of India</p>
+    </div>
+</div>
+
+<!-- NOTICE (SCROLLING PROPERLY) -->
+<div class="notice-bar">
+    <div class="scroll-container">
+        <div class="scroll-text">
+            Important Notice: If your payment is pending, stuck or deducted from your account, 
+            please use the <span class="orange">Check Pending Transaction</span> module to verify your transaction status.
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="#">Check Online Services</a>
+    <a href="#">eChallan Indicators</a>
+    <a href="#">What is eChallan?</a>
+    <a class="btn">Grievance</a>
+    <a class="btn">Pay Online</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    <div class="card">
+        <h2>Challan Details</h2>
+        <p>Enter details to get challan information</p>
+
+        <div class="radio">
+            <label>
+                <input type="radio" name="type" checked onclick="setPlaceholder('VEHICLE NUMBER')">
+                Vehicle Number
+            </label>
+            <label>
+                <input type="radio" name="type" onclick="setPlaceholder('CHALLAN NUMBER')">
+                Challan Number
+            </label>
+            <label>
+                <input type="radio" name="type" onclick="setPlaceholder('DL NUMBER')">
+                DL Number
+            </label>
+        </div>
+
+        <input type="text" id="mainInput" placeholder="VEHICLE NUMBER">
+
+        <div class="captcha-row">
+            <div class="captcha" id="captchaBox"></div>
+            <button class="refresh" onclick="generateCaptcha()">⟳</button>
+        </div>
+
+        <input type="text" id="captchaInput" placeholder="Enter Captcha">
+
+        <p id="errorMsg"></p>
+
+        <button class="get" onclick="validate()">GET DETAIL</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-left">
+        <img src="https://echallan.parivahan.gov.in/www/img/logo1.png" alt="e-Challan Logo">
+    </div>
+
+    <div class="footer-center">
+        <p>
+            <a href="#">Terms of Use</a> |
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Copyright Policy</a> |
+            <a href="#">Hyperlink Policy</a> |
+            <a href="#">Contact Us</a>
+        </p>
+        <p>
+            For Any Technical Problems Related To Echallan You May Contact<br>
+            Email : helpdesk-echallanatgoverment.in<br>
+            OR Phone : 0120-4925909 (Timings : 6:00 AM - 10:00 PM)
+        </p>
+        <p>Copyright © 2025 National Informatics Centre</p>
+    </div>
+
+    <div class="footer-right">
+        <img src="https://www.uxdt.nic.in/wp-content/uploads/2020/06/NIC-LOGO-IDENTITY-VARIANTS_blue-01.png" alt="NIC Logo">
+    </div>
+</footer>
+
+<script>
+let captcha = "";
+
+function generateCaptcha() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    captcha = "";
+    for (let i = 0; i < 6; i++) {
+        captcha += chars[Math.floor(Math.random() * chars.length)];
+    }
+    document.getElementById("captchaBox").innerText = captcha;
+}
+
+function setPlaceholder(text) {
+    document.getElementById("mainInput").placeholder = text;
+}
+
+function validate() {
+    const input = document.getElementById("mainInput").value;
+    const captchaInput = document.getElementById("captchaInput").value;
+    const errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.innerText = "";
+
+    if (input === "") {
+        errorMsg.innerText = "Please enter required details";
+        return;
+    }
+
+    if (captchaInput !== captcha) {
+        errorMsg.innerText = "Invalid captcha";
+        generateCaptcha();
+        return;
+    }
+
+    window.location.href = "/result";
+}
+
+generateCaptcha();
+</script>
+
+</body>
+</html>
